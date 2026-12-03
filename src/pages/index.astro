@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Sergiy Kyrylkov"
+  description="Sergiy Kyrylkov’s personal site and Node.js benchmark article."
+  path="/"
+>
+  <nav aria-label="Site"><a href="/about">About me</a></nav>
+  <h1>Sergiy Kyrylkov</h1>
+  <article>
+    <h2><a href="/native-promises-async-functions-nodejs-8-performance">Performance of native ES2015 promises and ES2017 async functions in Node.js v8</a></h2>
+    <p>
+      How much faster did native promises get in Node.js 8? I ran the Doxbee sequential
+      and Madeup parallel benchmarks to compare callbacks, Bluebird promises, native
+      promises, and async functions. Native promises ran roughly twice as fast in
+      Node.js 8 as in Node.js 4 and 6 in both benchmarks, while using less memory.
+    </p>
+  </article>
+</Page>
