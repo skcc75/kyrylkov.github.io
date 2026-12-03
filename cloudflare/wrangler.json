@@ -1,0 +1,13 @@
+{
+  "name": "kyrylkov-legacy-article-redirect",
+  "main": "legacy-article-redirect.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "kyrylkov.com/2017/04/25/native-promises-async-functions-nodejs-8-performance*",
+      "zone_name": "kyrylkov.com"
+    }
+  ]
+}

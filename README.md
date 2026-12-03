@@ -6,10 +6,4 @@ The GitHub Pages workflow builds from `master`. In the repository’s Pages sett
 
 ## Permanent redirect
 
-The static build includes a browser redirect at the old article URL. To return an HTTP 301 on the public domain, create a [Single Redirect](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/) in the `kyrylkov.com` Cloudflare zone using this custom filter expression.
-
-```text
-(http.host eq "kyrylkov.com" and http.request.uri.path in {"/2017/04/25/native-promises-async-functions-nodejs-8-performance/" "/2017/04/25/native-promises-async-functions-nodejs-8-performance" "/2017/04/25/native-promises-async-functions-nodejs-8-performance/index.html"})
-```
-
-Set the redirect type to **Static**, the destination to `https://kyrylkov.com/native-promises-async-functions-nodejs-8-performance`, the status code to **301**, and enable **Preserve query string**. Enable the rule after the new article URL is live.
+The Cloudflare Worker in `cloudflare/` returns an HTTP 301 for the old dated article URL, including its slash and `index.html` variants. It preserves the query string. Deploy the Worker with `npx wrangler deploy --config cloudflare/wrangler.json` after the new article URL is live. The GitHub Pages build also includes an HTML redirect for the dated URL.
